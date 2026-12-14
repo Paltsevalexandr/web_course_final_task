@@ -46,7 +46,7 @@ function renderEvents(list) {
         <div class="event-meta">${ev.date} &middot; ${ev.location} &middot; ${ev.category}</div>
         <p class="event-desc">${ev.description}</p>
         <div class="spots">${status}</div>
-        <div class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</div>
+        <a class="rsvp-btn" href="#rsvp" onclick="goToRsvp(${ev.id})">RSVP</a>
       </div>
     `;
     }
@@ -61,7 +61,7 @@ function fillEventSelect() {
 
 function goToRsvp(id) {
     document.getElementById('event-select').value = id;
-    location.href = '#rsvp';
+    // location.href = '#rsvp';
 }
 
 // search
