@@ -199,7 +199,7 @@
 
 - **What:** missing message "Nothing is found" when search returns empty list
 - **Where:** app.js, line 32-53 (`renderEvents`)
-- **Evidence:** screenshot #19.png
+- **Evidence:** screenshot #22.png
 - **Who it affects:** anyone who is using search
 - **Root cause:** missing message "Nothing is found" when search returns empty list
 - **Severity:** High
