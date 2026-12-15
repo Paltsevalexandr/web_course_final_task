@@ -69,7 +69,7 @@
 - **Root cause:** there is no `<a>` element around logo in the header
 - **Severity:** Low
 
-## Issue 8
+## Issue 8 - done
 
 - **What:** there is no `<meta name="viewport" content="width=device-width, initial-scale=1.0" />` in the head of html
 - **Where:** index.html, `<head>` element

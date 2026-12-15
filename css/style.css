@@ -17,7 +17,7 @@ body {
   padding: 10px 40px;
 }
 
-#header h2 {
+#header h1 {
   color: #ffffff;
   float: left;
   margin: 18px 0 0 12px;
@@ -35,16 +35,25 @@ body {
   float: right;
   margin-top: 28px;
 }
+.menu, .nav-item {
+  margin: 0;
+  padding: 0;
+}
+.menu {
+  display: flex;
+  list-style: none;
+}
 
 .nav-item {
   display: inline-block;
-  color: #ffffff;
   margin-left: 30px;
   font-size: 18px;
-  cursor: pointer;
 }
-
-.nav-item:hover {
+.nav-item-link {
+  color: #ffffff;
+  text-decoration: none;
+}
+.nav-item-link:hover {
   text-decoration: underline;
 }
 
