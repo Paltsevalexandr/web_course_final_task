@@ -150,7 +150,7 @@
 - **Root cause:** using divs instead of corresponding semantic tags (`<header>`, `<main>`, `<footer>`, `<section>`)
 - **Severity:** Medium
 
-## Issue 17
+## Issue 17 - done
 
 - **What:** missing `e.preventDefault()` on form submit event, so page reloading after submit
 - **Where:** app.js, line 111
