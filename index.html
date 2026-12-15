@@ -37,9 +37,13 @@
 
   <h4 id="rsvp">RSVP for an event</h4>
   <form id="rsvp-form">
-    <input type="text" id="name" placeholder="Your name">
-    <input type="text" id="email" placeholder="Email">
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Your name" required>
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="Email" required>
+    <label for="event-select">Event</label>
     <select id="event-select"></select>
+    <label for="message">Message</label>
     <textarea id="message" placeholder="Anything we should know?"></textarea>
     <button type="submit" class="submit">Send RSVP</button>
   </form>

@@ -115,11 +115,17 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
     var name = document.getElementById('name').value;
     var email = document.getElementById('email').value;
     var eventId = document.getElementById('event-select').value;
-
+    let isValid = true;
     if (name == '') {
         alert('Please enter your name');
+        isValid = false;
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter valid email');
+        isValid = false;
+    }
+    if (!isValid) return;
     var ev;
     for (var i = 0; i < events.length; i++) {
         if (events[i].id == eventId) ev = events[i];
