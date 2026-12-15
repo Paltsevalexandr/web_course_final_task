@@ -1,6 +1,6 @@
 # Issues
 
-## Issue 1
+## Issue 1 - done
 
 - **What:** Weather is not loading.
 - **Where:** app.js line 100-107
@@ -15,7 +15,7 @@
   - Also `.catch()` block is missing;
 - **Severity:** High
 
-## Issue 2
+## Issue 2 - done
 
 - **What:** RSVP link element is a div, but semanticaly is a link
 - **Where:** app.js, line 49
@@ -24,7 +24,7 @@
 - **Root cause:** tag should be done as `<a>` tag, not `<div>`
 - **Severity:** Low
 
-## Issue 3
+## Issue 3 - done
 
 - **What:** searching for "pottery" returns no results; "Pottery" works.
 - **Where:** js/app.js, line 72, the search input listener
@@ -51,7 +51,7 @@
 - **Root cause:** filters are not applied properly
 - **Severity:** Medium
 
-## Issue 6
+## Issue 6 - done
 
 - **What:** email input has type "text", there is no validation for email in the form (it can be empty or have any value)
 - **Where:** app.js, lines 109-128; index.html line 41
@@ -96,7 +96,7 @@
 - **Root cause:** change tag in the header to `<h2>`
 - **Severity:** Medium
 
-## Issue 11
+## Issue 11 - done
 
 - **What:** API key is displayed in the console (DevTools)
 - **Where:** app.js, line 6
@@ -114,7 +114,7 @@
 - **Root cause:** using `var` instead of `let` and `const`
 - **Severity:** Low
 
-## Issue 13
+## Issue 13 - done
 
 - **What:** there is no `lang` attribute in the `<html>` tag
 - **Where:** index.html, line 2
@@ -123,7 +123,7 @@
 - **Root cause:** missing `lang="en"` attribute to the `<html>` tag
 - **Severity:** Medium
 
-## Issue 14
+## Issue 14 - done
 
 - **What:** missing `<label>` tags for the form elements
 - **Where:** index.html, lines 40-43

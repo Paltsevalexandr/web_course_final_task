@@ -1,9 +1,7 @@
 // Neighbourly events app
 // v0.3 - last updated by contractor
 
-// TODO: move this somewhere safe before launch
 var NEWSLETTER_API_KEY = 'DEMO-KEY-not-real-123';
-console.log('newsletter key loaded', NEWSLETTER_API_KEY);
 
 var events = [];
 var rsvps = [];
@@ -112,6 +110,7 @@ function loadWeather() {
 
 // RSVP form
 document.getElementById('rsvp-form').addEventListener('submit', function (e) {
+    e.preventDefault();
     var name = document.getElementById('name').value;
     var email = document.getElementById('email').value;
     var eventId = document.getElementById('event-select').value;
