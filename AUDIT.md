@@ -60,7 +60,7 @@
 - **Root cause:** add validation for email in app.js; in index.html: change type of input to "email", add `required` attribute
 - **Severity:** Medium (user can send any information instead of email)
 
-## Issue 7
+## Issue 7 - done
 
 - **What:** there is no link on the logo in the header
 - **Where:** index.html, line 11
@@ -87,7 +87,7 @@
 - **Root cause:** change navigation to list (`<ul>`) with `<li>` and `<a>` tags inside
 - **Severity:** Medium
 
-## Issue 10
+## Issue 10 - done
 
 - **What:** there are more than 2 `<h1>` elements on the page
 - **Where:** index.html, line 12, 23
