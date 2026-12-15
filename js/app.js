@@ -131,7 +131,8 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
     }
 
     rsvps.push({ name: name, email: email, event: ev.title });
-    localStorage.setItem('rsvps', rsvps);
+    const rsvpString = JSON.stringify(rsvps)
+    localStorage.setItem('rsvps', rsvpString);
 
     document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
     renderRecent();

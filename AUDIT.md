@@ -159,7 +159,7 @@
 - **Root cause:** missing `e.preventDefault()` to prevent page reload
 - **Severity:** High (form is submitted regardless of validation in the JS)
 
-## Issue 18
+## Issue 18 - done
 
 - **What:** `if ((ev.spotsLeft = 0))` is assignment, not comparison, so status will be "Full" for all the events
 - **Where:** app.js line 38
@@ -168,7 +168,7 @@
 - **Root cause:** using assignment operator (`=`) instead of comparison (`===`)
 - **Severity:** High
 
-## Issue 19
+## Issue 19 - done
 
 - **What:** `localStorage.setItem('rsvps', rsvps)` save object, not string
 - **Where:** app.js line 125
