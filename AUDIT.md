@@ -177,7 +177,7 @@
 - **Root cause:** missing `JSON.stringify(rsvps)` to convert data to string and `try/catch` around line 125
 - **Severity:** High
 
-## Issue 20
+## Issue 20 - done
 
 - **What:** insert text from user as `innerHTML`
 - **Where:** app.js, line 127
@@ -186,7 +186,7 @@
 - **Root cause:** using `innerHTML` instead of `textContent`
 - **Severity:** High
 
-## Issue 21
+## Issue 21 - done
 
 - **What:** using inline JS code
 - **Where:** app.js, line 49

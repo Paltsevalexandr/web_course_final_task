@@ -30,6 +30,14 @@ function sortEvents() {
 function renderEvents(list) {
     var container = document.getElementById('events');
     container.innerHTML = '';
+    container.addEventListener('click', e => {
+        if (e.target.classList.contains('rsvp-btn')) {
+            const eventId = e.target.dataset.eventId;
+            if (eventId) {
+                goToRsvp(eventId);
+            }
+        }
+    });
     for (var i = 0; i < list.length; i++) {
         var ev = list[i];
         var status;
@@ -44,7 +52,7 @@ function renderEvents(list) {
         <div class="event-meta">${ev.date} &middot; ${ev.location} &middot; ${ev.category}</div>
         <p class="event-desc">${ev.description}</p>
         <div class="spots">${status}</div>
-        <a class="rsvp-btn" href="#rsvp" onclick="goToRsvp(${ev.id})">RSVP</a>
+        <a class="rsvp-btn" href="#rsvp" data-event-id="${ev.id}">RSVP</a>
       </div>
     `;
     }
@@ -133,8 +141,7 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
     rsvps.push({ name: name, email: email, event: ev.title });
     const rsvpString = JSON.stringify(rsvps)
     localStorage.setItem('rsvps', rsvpString);
-
-    document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
+    document.getElementById('success').textContent = 'Thanks ' + name + ', see you there!';
     renderRecent();
 });
 
