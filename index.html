@@ -7,7 +7,7 @@
 </head>
 <body>
 
-<div id="header">
+<header id="header">
   <img src="img/logo.svg" class="logo">
   <h1>Neighbourly.</h1>
   <div class="nav">
@@ -15,23 +15,23 @@
     <div class="nav-item" onclick="location.href='#rsvp'">RSVP</div>
     <div class="nav-item" onclick="location.href='#about'">About</div>
   </div>
-</div>
+</header>
 
 <div id="weather" class="weather">Loading weather…</div>
 
-<div class="container">
+<main class="container">
   <h1>Upcoming Events</h1>
 
   <input type="text" id="search" placeholder="Search events">
 
-  <div id="filters">
+  <section id="filters">
     <button class="filter-btn" data-category="all"><span>All</span></button>
     <button class="filter-btn" data-category="Workshop"><span>Workshops</span></button>
     <button class="filter-btn" data-category="Social"><span>Social</span></button>
     <button class="filter-btn" data-category="Sports"><span>Sports</span></button>
-  </div>
+  </section>
 
-  <div id="events"></div>
+  <section id="events"></section>
 
   <div style="clear:both"></div>
 
@@ -49,20 +49,20 @@
   </form>
   <div id="success" class="success"></div>
 
-  <div id="recent">
+  <section id="recent">
     <h4>Recent RSVPs</h4>
     <ul id="recent-list"></ul>
-  </div>
+  </section>
 
-  <div id="about">
+  <section id="about">
     <h4>About Neighbourly</h4>
     <p class="about-text">Neighbourly is the events board for our community centre. Workshops, socials and sports for every age. All events are free unless noted.</p>
-  </div>
-</div>
+  </section>
+</main>
 
-<div id="footer">
+<footer id="footer">
   <p>&copy; Neighbourly Community Centre</p>
-</div>
+</footer>
 
 <script src="js/app.js"></script>
 </body>

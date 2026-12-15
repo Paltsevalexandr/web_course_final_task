@@ -141,7 +141,7 @@
 - **Root cause:** missing `alt` attribute
 - **Severity:** Medium
 
-## Issue 16
+## Issue 16 - done
 
 - **What:** missing semantic tags
 - **Where:** across the index.html
