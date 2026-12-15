@@ -132,7 +132,7 @@
 - **Root cause:** missing labels for `<input>`, `<select>` and `<textarea>` elements
 - **Severity:** Medium
 
-## Issue 15
+## Issue 15 - done
 
 - **What:** missing `alt` attribute in logo
 - **Where:** index.html, line 11
