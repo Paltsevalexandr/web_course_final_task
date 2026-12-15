@@ -38,6 +38,11 @@ function renderEvents(list) {
             }
         }
     });
+    if (!list.length) {
+        const p = document.createElement('p');
+        p.textContent = "Events not found";
+        container.appendChild(p);
+    }
     for (var i = 0; i < list.length; i++) {
         var ev = list[i];
         var status;

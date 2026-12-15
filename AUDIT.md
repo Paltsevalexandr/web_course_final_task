@@ -195,7 +195,7 @@
 - **Root cause:** if id is not number, it will cause error;
 - **Severity:** High
 
-## Issue 22
+## Issue 22 - done
 
 - **What:** missing message "Nothing is found" when search returns empty list
 - **Where:** app.js, line 32-53 (`renderEvents`)
