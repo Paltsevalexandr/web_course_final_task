@@ -87,23 +87,26 @@ document.getElementById('search').addEventListener('input', function () {
 });
 
 // category filter
-var buttons = document.querySelectorAll('.filter-btn');
-for (var b = 0; b < buttons.length; b++) {
-    buttons[b].addEventListener('click', function (e) {
-        var category = e.target.dataset.category;
+document.querySelectorAll('.filter-btn').forEach(button => {
+    button.addEventListener('click', function (e) {
+        const button = e.target.closest('.filter-btn');
+        if(!button) {
+            return;
+        }
+        const category = button.dataset.category;
         if (category == 'all') {
             renderEvents(events);
             return;
         }
-        var results = [];
-        for (var i = 0; i < events.length; i++) {
+        const results = [];
+        for (let i = 0; i < events.length; i++) {
             if (events[i].category == category) {
                 results.push(events[i]);
             }
         }
         renderEvents(results);
     });
-}
+})
 
 // weather for the centre (Toronto)
 function loadWeather() {

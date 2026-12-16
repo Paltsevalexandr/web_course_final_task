@@ -11,42 +11,59 @@ body {
   outline: none;
 }
 
+* {
+  box-sizing: border-box;
+}
 #header {
   background: #2e7d6b;
   height: 80px;
   padding: 10px 40px;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
 }
 
 #header h1 {
+  margin-right: auto;
   color: #ffffff;
-  float: left;
-  margin: 18px 0 0 12px;
   font-size: 32px;
 }
 
 .logo {
-  float: left;
   width: 60px;
   height: 60px;
   margin-top: 10px;
 }
-
-.nav {
-  float: right;
-  margin-top: 28px;
+@media (max-width: 540px) {
+  #header {
+    padding: 10px 15px;
+    height: auto;
+  }
+  #header h1 {
+    font-size: 1.375rem;
+  }
+  .logo {
+    width: 30px;
+    height: 30px;
+  }
 }
+
 .menu, .nav-item {
   margin: 0;
   padding: 0;
 }
 .menu {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
   list-style: none;
 }
 
 .nav-item {
   display: inline-block;
-  margin-left: 30px;
   font-size: 18px;
 }
 .nav-item-link {
@@ -63,15 +80,31 @@ body {
   padding: 10px 40px;
   font-size: 14px;
 }
+@media (max-width: 540px) {
+  .weather {
+    padding: 10px 15px;
+  }
+}
 
 .container {
   width: 1100px;
   margin: 0 auto;
   padding: 20px;
 }
+@media (max-width: 1200px) {
+  .container {
+    max-width: 100%;
+  }
+}
+@media (max-width: 540px) {
+  .container {
+    padding: 20px 15px;
+  }
+}
 
 #search {
-  width: 400px;
+  max-width: 400px;
+  width: 100%;
   padding: 10px;
   font-size: 16px;
   border: 1px solid #dddddd;
@@ -79,6 +112,9 @@ body {
 
 #filters {
   margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .filter-btn {
@@ -86,7 +122,6 @@ body {
   border: 2px solid #2e7d6b;
   color: #2e7d6b;
   padding: 8px 16px;
-  margin-right: 8px;
   font-size: 14px;
   cursor: pointer;
 }
@@ -96,12 +131,16 @@ body {
   color: #ffffff;
 }
 
+#events {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+}
+
 .card {
-  float: left;
-  width: 340px;
+  max-width: 340px;
   height: 260px;
   padding: 20px;
-  margin: 0 20px 20px 0;
   border: 1px solid #eeeeee;
   background: #fafafa;
 }
@@ -134,6 +173,10 @@ body {
   padding: 8px 14px;
   margin-top: 10px;
   cursor: pointer;
+  text-decoration: none;
+}
+.rsvp-btn:hover {
+  text-decoration: underline;
 }
 
 #rsvp-form input,
@@ -145,6 +188,14 @@ body {
   margin-bottom: 12px;
   font-size: 16px;
   border: 1px solid #dddddd;
+}
+
+@media (max-width: 768px) {
+  #rsvp-form input,
+  #rsvp-form select,
+  #rsvp-form textarea {
+    max-width: 100%;
+  }
 }
 
 .submit {
@@ -171,10 +222,25 @@ body {
   width: 700px;
 }
 
+@media (max-width: 1200px) {
+  .about-text {
+    width: 95%;
+  }
+}
+
 #footer {
   background: #2e7d6b;
   color: #ffffff;
   text-align: center;
   padding: 20px;
   margin-top: 40px;
+}
+@media (max-width: 540px) {
+  #footer {
+    margin-top: 20px;
+    padding: 20px 15px;
+  }
+  #footer p {
+    margin: 0;
+  }
 }

@@ -7,12 +7,13 @@
 - **Evidence:** screenshot #1.png
 - **Who it affects:** anyone who using website
 - **Root cause:** There are two errors in the console:
-  - `app.js:100 Uncaught (in promise) TypeError: Failed to fetch`
-  - `Mixed Content: The page at 'https://paltsevalexandr.github.io/web_course_final_task/' was loaded over HTTPS, but requested an insecure resource 'http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m'. This request has been blocked; the content must be served over HTTPS`
+    - `app.js:100 Uncaught (in promise) TypeError: Failed to fetch`
+    - `Mixed Content: The page at 'https://paltsevalexandr.github.io/web_course_final_task/' was loaded over HTTPS, but requested an insecure resource 'http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m'. This request has been blocked; the content must be served over HTTPS`
 
-  Need to change url in fetch function to `https://api.open-meteo.com/v1/...`
-  - Also first need to add second `.then` to return result of `response.json()`, otherwise data always is a Promise;
-  - Also `.catch()` block is missing;
+    Need to change url in fetch function to `https://api.open-meteo.com/v1/...`
+    - Also first need to add second `.then` to return result of `response.json()`, otherwise data always is a Promise;
+    - Also `.catch()` block is missing;
+
 - **Severity:** High
 
 ## Issue 2 - done
@@ -33,7 +34,7 @@
 - **Root cause:** `includes()` compares case-sensitively; the text isn't converted with `toLowerCase()` first
 - **Severity:** Medium (the feature works, but most people searching will see no results)
 
-## Issue 4
+## Issue 4 - done
 
 - **What:** On screen size less than 1150px the layout doesn't fill all the space and looks broken
 - **Where:** style.css - there are no media queries to adjust layout to small screens. Styles should be done following "mobile first" principle
@@ -42,7 +43,7 @@
 - **Root cause:** missing media queries
 - **Severity:** Medium
 
-## Issue 5
+## Issue 5 - done
 
 - **What:** Click on filters buttons doesn't work as expected - sometimes list of events is empty
 - **Where:** app.js, lines 80-96
@@ -78,7 +79,7 @@
 - **Root cause:** missing `<meta name="viewport" content="width=device-width, initial-scale=1.0" />`
 - **Severity:** Medium
 
-## Issue 9
+## Issue 9 - done
 
 - **What:** navigation items in menu in the header are divs, not links
 - **Where:** index.html, lines 14-16
