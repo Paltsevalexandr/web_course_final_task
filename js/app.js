@@ -1,9 +1,7 @@
 // Neighbourly events app
 // v0.3 - last updated by contractor
 
-// TODO: move this somewhere safe before launch
 var NEWSLETTER_API_KEY = 'DEMO-KEY-not-real-123';
-console.log('newsletter key loaded', NEWSLETTER_API_KEY);
 
 var events = [];
 var rsvps = [];
@@ -32,10 +30,23 @@ function sortEvents() {
 function renderEvents(list) {
     var container = document.getElementById('events');
     container.innerHTML = '';
+    container.addEventListener('click', e => {
+        if (e.target.classList.contains('rsvp-btn')) {
+            const eventId = e.target.dataset.eventId;
+            if (eventId) {
+                goToRsvp(eventId);
+            }
+        }
+    });
+    if (!list.length) {
+        const p = document.createElement('p');
+        p.textContent = "Events not found";
+        container.appendChild(p);
+    }
     for (var i = 0; i < list.length; i++) {
         var ev = list[i];
         var status;
-        if ((ev.spotsLeft = 0)) {
+        if (ev.spotsLeft === 0) {
             status = 'Full';
         } else {
             status = ev.spotsLeft + ' spots left';
@@ -46,7 +57,7 @@ function renderEvents(list) {
         <div class="event-meta">${ev.date} &middot; ${ev.location} &middot; ${ev.category}</div>
         <p class="event-desc">${ev.description}</p>
         <div class="spots">${status}</div>
-        <div class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</div>
+        <a class="rsvp-btn" href="#rsvp" data-event-id="${ev.id}">RSVP</a>
       </div>
     `;
     }
@@ -61,7 +72,6 @@ function fillEventSelect() {
 
 function goToRsvp(id) {
     document.getElementById('event-select').value = id;
-    location.href = '#rsvp';
 }
 
 // search
@@ -69,7 +79,7 @@ document.getElementById('search').addEventListener('input', function () {
     var term = document.getElementById('search').value;
     var results = [];
     for (var i = 0; i < events.length; i++) {
-        if (events[i].title.includes(term)) {
+        if (events[i].title.toLowerCase().includes(term.toLowerCase())) {
             results.push(events[i]);
         }
     }
@@ -77,23 +87,26 @@ document.getElementById('search').addEventListener('input', function () {
 });
 
 // category filter
-var buttons = document.querySelectorAll('.filter-btn');
-for (var b = 0; b < buttons.length; b++) {
-    buttons[b].addEventListener('click', function (e) {
-        var category = e.target.dataset.category;
+document.querySelectorAll('.filter-btn').forEach(button => {
+    button.addEventListener('click', function (e) {
+        const button = e.target.closest('.filter-btn');
+        if(!button) {
+            return;
+        }
+        const category = button.dataset.category;
         if (category == 'all') {
             renderEvents(events);
             return;
         }
-        var results = [];
-        for (var i = 0; i < events.length; i++) {
+        const results = [];
+        for (let i = 0; i < events.length; i++) {
             if (events[i].category == category) {
                 results.push(events[i]);
             }
         }
         renderEvents(results);
     });
-}
+})
 
 // weather for the centre (Toronto)
 function loadWeather() {
@@ -113,23 +126,30 @@ function loadWeather() {
 
 // RSVP form
 document.getElementById('rsvp-form').addEventListener('submit', function (e) {
+    e.preventDefault();
     var name = document.getElementById('name').value;
     var email = document.getElementById('email').value;
     var eventId = document.getElementById('event-select').value;
-
+    let isValid = true;
     if (name == '') {
         alert('Please enter your name');
+        isValid = false;
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter valid email');
+        isValid = false;
+    }
+    if (!isValid) return;
     var ev;
     for (var i = 0; i < events.length; i++) {
         if (events[i].id == eventId) ev = events[i];
     }
 
     rsvps.push({ name: name, email: email, event: ev.title });
-    localStorage.setItem('rsvps', rsvps);
-
-    document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
+    const rsvpString = JSON.stringify(rsvps)
+    localStorage.setItem('rsvps', rsvpString);
+    document.getElementById('success').textContent = 'Thanks ' + name + ', see you there!';
     renderRecent();
 });
 
