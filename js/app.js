@@ -153,12 +153,38 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
     renderRecent();
 });
 
-function renderRecent() {
+function renderRecent(selectedEvent='all') {
     rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
     var list = document.getElementById('recent-list');
     list.innerHTML = '';
     for (var i = 0; i < rsvps.length; i++) {
-        list.innerHTML += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
+        if (selectedEvent.toLowerCase() === 'all' || selectedEvent.toLowerCase() === rsvps[i].event.toLowerCase()) {
+            list.innerHTML += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
+        }
+    }
+}
+
+function createRsvpFilters() {
+    const events = new Set();
+    if (rsvps.length) {
+        rsvps.forEach(rsvp => events.add(rsvp.event));
+        if (events.size) {
+            const select = document.createElement('select');
+            const allRsvpOption = document.createElement('option');
+            allRsvpOption.textContent = 'All';
+            allRsvpOption.value = 'all';
+            select.appendChild(allRsvpOption);
+            events.forEach(event => {
+                const option = document.createElement('option');
+                option.textContent = event;
+                option.value = event;
+                select.appendChild(option);
+            });
+            const recent = document.querySelector('#recent');
+            const title = recent.querySelector('h4');
+            title.after(select);
+            select.addEventListener('change', e => renderRecent(e.target.value))
+        }
     }
 }
 
@@ -166,6 +192,7 @@ function init() {
     loadEvents();
     loadWeather();
     renderRecent();
+    createRsvpFilters();
 }
 
 init();
