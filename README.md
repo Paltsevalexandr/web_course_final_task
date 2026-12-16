@@ -8,6 +8,10 @@
 - project is deployed on the GitHub Pages:
   https://paltsevalexandr.github.io/web_course_final_task/
 
+# Feature
+- I was planning to implement filters for the RSVPs based on the events, 
+so users can select only RSVPs he needed.
+
 # Initial Lighthouse Score
 
 - Performance - 77
