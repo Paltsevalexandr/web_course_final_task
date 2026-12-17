@@ -170,6 +170,7 @@ function createRsvpFilters() {
         rsvps.forEach(rsvp => events.add(rsvp.event));
         if (events.size) {
             const select = document.createElement('select');
+            select.id = "recent-select";
             const allRsvpOption = document.createElement('option');
             allRsvpOption.textContent = 'All';
             allRsvpOption.value = 'all';
@@ -180,10 +181,14 @@ function createRsvpFilters() {
                 option.value = event;
                 select.appendChild(option);
             });
+            const label = document.createElement('label');
+            label.textContent = "Filter RSVPs by event";
+            label.htmlFor = "recent-select";
             const recent = document.querySelector('#recent');
             const title = recent.querySelector('h4');
-            title.after(select);
-            select.addEventListener('change', e => renderRecent(e.target.value))
+            title.after(label);
+            label.after(select);
+            select.addEventListener('change', e => renderRecent(e.target.value));
         }
     }
 }
