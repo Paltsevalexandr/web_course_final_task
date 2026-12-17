@@ -18,3 +18,10 @@ so users can select only RSVPs he needed.
 - Accessibility - 56
 - Best Practices - 73
 - SEO - 82
+
+# Final Lighthouse Score
+
+- Perfomance - 76
+- Accessibility - 92
+- Best Practices - 96
+- SEO - 91
