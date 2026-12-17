@@ -151,6 +151,11 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
     localStorage.setItem('rsvps', rsvpString);
     document.getElementById('success').textContent = 'Thanks ' + name + ', see you there!';
     renderRecent();
+    const recentSelect = document.querySelector('#recent-select');
+    if (recentSelect) {
+        recentSelect.remove();
+        createRsvpFilters();
+    }
 });
 
 function renderRecent(selectedEvent='all') {
